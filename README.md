@@ -1,12 +1,13 @@
 # 量化金融工作论文
 
-2026 年 12 月 · 第三版审阅稿
+2026 年 12 月 · STR-001 至 STR-003、MATH-001 为第三版审阅稿，STR-004 为 V1
 
 | 编号 | 论文 | 正文主题 | 摘要 |
 |---|---|---|---|
 | STR-001 | [自适应趋势质量与动态金字塔加仓策略](strategies/STR-001/report.md) | 上涨路径、横截面评分、动态加减仓 | [摘要](strategies/STR-001/README.md) |
 | STR-002 | [三周期趋势选币与结构边界交易](strategies/STR-002/report.md) | 方向、边界、确认与净赔率 | [摘要](strategies/STR-002/README.md) |
 | STR-003 | [香农的魔鬼与固定比例再平衡：BTC 和现金组合的财富分解](strategies/STR-003/report.md) | 恒定混合、财富路径、夏普与执行成本 | [摘要](strategies/STR-003/README.md) |
+| STR-004 | [DEX–CEX 跨市场套利的结算风险与执行结构](strategies/STR-004/report.md) | 现货搬运、永续对冲、借币卖出与跨链结算 | [摘要](strategies/STR-004/README.md) |
 | MATH-001 | [量化交易的数学基础：从单笔期望到策略优势的统计识别](math/MATH-001/report.md) | 交易期望、统计证据、执行与风险预算 | [摘要](math/MATH-001/README.md) |
 
 ## 阅读范围
