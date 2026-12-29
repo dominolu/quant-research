@@ -1,16 +1,16 @@
-# 量化研究知识库
+# 量化金融工作论文
 
-围绕可检验的问题整理策略设计与数学推导。点击研究主题阅读正文，打开研究卡片查看待验证问题与修订记录。
+2026 年 12 月 · 第三版审阅稿
 
-| 编号 | 研究主题 | 阶段 | 研究记录 |
-| --- | --- | --- | --- |
-| STR-001 | [自适应趋势质量与动态金字塔加仓](strategies/STR-001/report.md) | 策略设计 | [研究卡片](strategies/STR-001/README.md) |
-| STR-002 | [三周期趋势选币](strategies/STR-002/report.md) | 规则设计 | [研究卡片](strategies/STR-002/README.md) |
-| STR-003 | [香农的魔鬼与固定比例再平衡](strategies/STR-003/report.md) | 原理研究 | [研究卡片](strategies/STR-003/README.md) |
-| MATH-001 | [量化交易需要的数学](math/MATH-001/report.md) | 方法研究 | [研究卡片](math/MATH-001/README.md) |
+| 编号 | 论文 | 正文主题 | 摘要 |
+|---|---|---|---|
+| STR-001 | [自适应趋势质量与动态金字塔加仓策略](strategies/STR-001/report.md) | 上涨路径、横截面评分、动态加减仓 | [摘要](strategies/STR-001/README.md) |
+| STR-002 | [三周期趋势选币与结构边界交易](strategies/STR-002/report.md) | 方向、边界、确认与净赔率 | [摘要](strategies/STR-002/README.md) |
+| STR-003 | [香农的魔鬼与固定比例再平衡：BTC 和现金组合的财富分解](strategies/STR-003/report.md) | 恒定混合、财富路径、夏普与执行成本 | [摘要](strategies/STR-003/README.md) |
+| MATH-001 | [量化交易的数学基础：从单笔期望到策略优势的统计识别](math/MATH-001/report.md) | 交易期望、统计证据、执行与风险预算 | [摘要](math/MATH-001/README.md) |
 
-## 如何阅读
+## 阅读范围
 
-各项目独立维护。策略参数和示例收益用于说明研究设计，历史表现引用自文中注明的来源。本版尚未完成独立回测或样本外验证。
+各篇独立讨论原问题、交易机制和模型假设。前三篇的附录使用 Binance BTCUSDT 现货 2021—2025 年的公开行情，检验范围以各篇所列策略版本为准。数学篇附录提供精确概率与近似样本量对照。
 
-每个项目以 report.md 保存正文，README.md 记录研究问题、下一步验证与版本变化。历史正文可按 Git 标签查阅，首版为 v1.0，v1.1 收录四篇研究稿。
+候选规则、示意数字、原帖报告数据和本次计算分别标注。正文方案的全部规则与多资产效果仍需独立检验。 [Binance 公开市场档案](https://github.com/binance/binance-public-data)
