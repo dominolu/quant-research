@@ -76,9 +76,9 @@
 
 理论毛利润为：
 
-\[
+```math
 \Pi_{\text{gross}}=100010-100000=10\ USD
-\]
+```
 
 对应约 1 bp 的毛收益。
 
@@ -94,12 +94,12 @@
 
 一个简化的做市收益模型为：
 
-\[
+```math
 \Pi_{\text{MM}}
 =
 Spread+Rebate
 -Fees-AS-IC-HC
-\]
+```
 
 其中：
 
@@ -153,15 +153,15 @@ Spread+Rebate
 
 毛价差为：
 
-\[
+```math
 Spread=100015-100001=14
-\]
+```
 
 约为 1.4 bp。
 
 真正决定交易能否执行的条件为：
 
-\[
+```math
 \begin{aligned}
 Edge_{\text{arb}}={}&Bid_B-Ask_A\\
 &-Fee_A-Fee_B\\
@@ -169,7 +169,7 @@ Edge_{\text{arb}}={}&Bid_B-Ask_A\\
 &-LatencyRisk\\
 &-HedgeRisk
 \end{aligned}
-\]
+```
 
 只有在考虑实际可成交数量后，预期净收益仍然为正，才具备交易价值。
 
@@ -212,21 +212,21 @@ Eric Budish、Peter Cramton 和 John Shim 于 2015 年发表的论文：
 
 可以构建一个简化的 Alpha 衰减模型：
 
-\[
+```math
 \alpha(t)=\alpha_0e^{-\lambda t}
-\]
+```
 
 其中：
 
-- \(\alpha_0\) 为初始交易优势
-- \(t\) 为执行延迟
-- \(\lambda\) 为优势衰减速度
+- $\alpha_0$ 为初始交易优势
+- $t$ 为执行延迟
+- $\lambda$ 为优势衰减速度
 
 假设该机会的半衰期为 10ms，则：
 
-\[
+```math
 \alpha(t)=3\times2^{-t/10}
-\]
+```
 
 假设综合交易成本为 1 bp。
 
@@ -246,17 +246,15 @@ Eric Budish、Peter Cramton 和 John Shim 于 2015 年发表的论文：
 
 由此可以推导出最大可接受延迟：
 
-\[
-t_{\max}
-=
-\frac{\ln(\alpha_0/C)}{\lambda}
-\]
+```math
+t_{\max} = \frac{\ln(\alpha_0/C)}{\lambda}
+```
 
 代入上述参数：
 
-\[
-t_{\max}\approx15.85ms
-\]
+```math
+t_{\max} = (10\,\mathrm{ms}) \times \frac{\ln(3)}{\ln(2)} \approx 15.85\,\mathrm{ms}
+```
 
 这意味着，如果系统的实际交易延迟超过 15.85ms，这个策略在当前假设下会失去正期望。
 
@@ -411,9 +409,9 @@ BTreeMap<Price, Quantity>
 
 最简单的定价方式：
 
-\[
+```math
 M_t=\frac{Ask_t+Bid_t}{2}
-\]
+```
 
 例如：
 
@@ -424,9 +422,9 @@ M_t=\frac{Ask_t+Bid_t}{2}
 
 那么：
 
-\[
+```math
 M_t=100.05
-\]
+```
 
 但这里存在一个明显的问题。
 
@@ -440,22 +438,22 @@ M_t=100.05
 
 作者使用的定义为：
 
-\[
+```math
 I_t=
 \frac{Q_b}{Q_b+Q_a}
-\]
+```
 
 其中：
 
-- \(Q_b\) 为买一挂单数量
-- \(Q_a\) 为卖一挂单数量
+- $Q_b$ 为买一挂单数量
+- $Q_a$ 为卖一挂单数量
 
 代入上述数据：
 
-\[
+```math
 I_t=\frac{50}{50+5000}
 \approx0.0099
-\]
+```
 
 | Imbalance | 盘口状态 |
 |---:|---|
@@ -469,16 +467,16 @@ I_t=\frac{50}{50+5000}
 
 研究中也经常使用中心化版本：
 
-\[
+```math
 OBI_t=
 \frac{Q_b-Q_a}{Q_b+Q_a}
-\]
+```
 
 其取值范围为：
 
-\[
+```math
 OBI_t\in[-1,1]
-\]
+```
 
 ---
 
@@ -486,10 +484,10 @@ OBI_t\in[-1,1]
 
 作者进一步使用挂单量调整中间价格。
 
-\[
+```math
 P_w=
 \frac{Q_bP_a+Q_aP_b}{Q_b+Q_a}
-\]
+```
 
 注意这里采用的是交叉加权。
 
@@ -497,17 +495,17 @@ P_w=
 
 代入前面的例子：
 
-\[
+```math
 P_w=
 \frac{50\times100.10+5000\times100}
 {5050}
-\]
+```
 
 得到：
 
-\[
+```math
 P_w\approx100.00099
-\]
+```
 
 对比不同盘口结构：
 
@@ -521,9 +519,9 @@ P_w\approx100.00099
 
 可以进一步推导：
 
-\[
+```math
 P_w=M_t+\frac{Spread_t}{2}OBI_t
-\]
+```
 
 这个公式非常有意义。
 
@@ -545,23 +543,23 @@ P_w=M_t+\frac{Spread_t}{2}OBI_t
 
 设当前盘口状态为：
 
-\[
+```math
 X_t=(I_t,S_t)
-\]
+```
 
 其中：
 
-- \(I_t\) 为订单簿失衡程度
-- \(S_t\) 为当前买卖价差
+- $I_t$ 为订单簿失衡程度
+- $S_t$ 为当前买卖价差
 
 可以先构建一个有限时间窗口的预测模型：
 
-\[
+```math
 \hat P_{t+\tau}
 =
 M_t+
 E[M_{t+\tau}-M_t\mid X_t]
-\]
+```
 
 这是一种便于实证研究的有限时间预测形式。Stoikov 原始 Microprice 模型还涉及盘口状态转移和未来多次中间价变化的递推计算。
 
@@ -584,17 +582,17 @@ E[M_{t+\tau}-M_t\mid X_t]
 
 如果一次价格变化的幅度为一个 Tick，且上涨与下跌幅度对称，那么：
 
-\[
+```math
 E[\Delta P]
 =
 (2P_{up}-1)\times Tick
-\]
+```
 
 当上涨概率为 78% 时：
 
-\[
+```math
 E[\Delta P]=0.56Tick
-\]
+```
 
 这时就能够将盘口结构转化为具有价格单位的预期优势。
 
@@ -612,7 +610,7 @@ E[\Delta P]=0.56Tick
 
 在原文基础上，我认为可以将公允价格扩展为下面这种形式：
 
-\[
+```math
 \begin{aligned}
 FairPrice_t=M_t
 &+\beta_1OBI_t\\
@@ -621,7 +619,7 @@ FairPrice_t=M_t
 &+\beta_4LeadLag_t\\
 &+\beta_5Momentum_t
 \end{aligned}
-\]
+```
 
 各个因子的含义如下：
 
@@ -643,15 +641,15 @@ FairPrice_t=M_t
 
 作者引用了 Richard Grinold 提出的主动管理基本定律。
 
-\[
+```math
 IR\approx IC\sqrt{BR}
-\]
+```
 
 其中：
 
-- \(IR\) 为信息比率
-- \(IC\) 为预测能力
-- \(BR\) 为独立预测机会的数量
+- $IR$ 为信息比率
+- $IC$ 为预测能力
+- $BR$ 为独立预测机会的数量
 
 作者用抛硬币的例子说明高频交易的统计优势。
 
@@ -665,21 +663,21 @@ IR\approx IC\sqrt{BR}
 
 单笔期望为：
 
-\[
+```math
 E[X]=0.51\times1-0.49\times1=0.02
-\]
+```
 
-每天交易 \(N\) 次：
+每天交易 $N$ 次：
 
-\[
+```math
 E[PnL_N]=0.02N
-\]
+```
 
 标准差约为：
 
-\[
+```math
 \sigma_{PnL}\approx\sqrt{N}
-\]
+```
 
 随着交易数量增加，期望收益线性增加，标准差按照平方根增加。
 
@@ -702,16 +700,16 @@ E[PnL_N]=0.02N
 
 真实交易期望为：
 
-\[
+```math
 E[X]=pW-(1-p)L-C
-\]
+```
 
 其中：
 
-- \(p\) 为胜率
-- \(W\) 为平均盈利
-- \(L\) 为平均亏损绝对值
-- \(C\) 为平均交易成本
+- $p$ 为胜率
+- $W$ 为平均盈利
+- $L$ 为平均亏损绝对值
+- $C$ 为平均交易成本
 
 例如以下三个策略：
 
@@ -733,12 +731,12 @@ E[X]=pW-(1-p)L-C
 
 在等方差、等相关系数的简化模型下，有效独立样本数量可以表示为：
 
-\[
+```math
 N_{\text{eff}}=
 \frac{N}{1+(N-1)\rho}
-\]
+```
 
-其中 \(\rho\) 为两两交易收益之间的共同相关系数。
+其中 $\rho$ 为两两交易收益之间的共同相关系数。
 
 | 实际交易次数 | 相关系数 | 有效独立交易次数 |
 |---:|---:|---:|
@@ -850,21 +848,21 @@ Adverse Selection 是理解高频做市的核心概念之一。
 
 作者使用以下公式：
 
-\[
+```math
 Markout(\tau)
 =
 Side\times(FairPrice_{t+\tau}-FillPrice_t)
-\]
+```
 
 其中：
 
-\[
+```math
 Side=
 \begin{cases}
 +1,& Buy\\
 -1,& Sell
 \end{cases}
-\]
+```
 
 例如，在 100,000 买入 BTC。
 
@@ -910,15 +908,15 @@ Markout
 
 那么：
 
-\[
+```math
 Markout=100.02-100=+0.02
-\]
+```
 
 但是成交后的市场价格实际上已经下跌：
 
-\[
+```math
 100.02-100.05=-0.03
-\]
+```
 
 虽然 Markout 为正，交易者仍然遭受了不利价格变化，只是最初捕获的价差覆盖了这部分损失。
 
@@ -926,35 +924,35 @@ Markout=100.02-100=+0.02
 
 ### ① 初始价差收益
 
-\[
+```math
 SpreadCapture
 =
 Side\times(M_t-P_{\text{fill}})
-\]
+```
 
 ### ② 成交后方向性价格变化
 
-\[
+```math
 PriceMove(\tau)
 =
 Side\times(M_{t+\tau}-M_t)
-\]
+```
 
 ### ③ 最终成交质量
 
-\[
+```math
 Markout(\tau)
 =
 SpreadCapture+PriceMove(\tau)
-\]
+```
 
 如果再加入手续费及返佣：
 
-\[
+```math
 NetMarkout(\tau)
 =
 Markout(\tau)+Rebate-Fee
-\]
+```
 
 这个分解可以更加准确地回答三个问题：
 
@@ -1057,22 +1055,22 @@ Markout(\tau)+Rebate-Fee
 
 可以构建一个更完整的挂单价值函数：
 
-\[
+```math
 \begin{aligned}
 EV_{\text{quote}}
 ={}&P(\text{Fill}\mid X,Q)\\
 &\times E[\text{NetEdge}\mid\text{Fill},X,Q]\\
 &-C_{\text{waiting}}
 \end{aligned}
-\]
+```
 
 其中：
 
-- \(X\) 为当前市场状态
-- \(Q\) 为订单排队位置
-- \(P(\text{Fill})\) 为指定时间范围内的成交概率
-- \(NetEdge\) 为成交后的净收益
-- \(C_{\text{waiting}}\) 为等待成本及机会成本
+- $X$ 为当前市场状态
+- $Q$ 为订单排队位置
+- $P(\text{Fill})$ 为指定时间范围内的成交概率
+- $NetEdge$ 为成交后的净收益
+- $C_{\text{waiting}}$ 为等待成本及机会成本
 
 这也引出了一个非常值得研究的问题。
 
@@ -1090,11 +1088,11 @@ EV_{\text{quote}}
 
 最优撤单决策可以表示为：
 
-\[
+```math
 V_{\text{cancel/requote}}
 >
 V_{\text{keep}}
-\]
+```
 
 也就是说，系统需要同时评估原有订单的队列价值和最新市场状态。
 
@@ -1135,11 +1133,11 @@ fn make_edge(fair: f64, bid: f64, c: &Costs) -> f64 {
 
 ## 10.1 主动交易模型
 
-\[
+```math
 Edge_{\text{take}}
 =
 Fair-Ask-Fee-Inventory-Margin
-\]
+```
 
 假设某资产：
 
@@ -1153,24 +1151,24 @@ Fair-Ask-Fee-Inventory-Margin
 
 那么：
 
-\[
+```math
 Edge_{\text{take}}
 =100.05-100-0.02-0.005-0.01
-\]
+```
 
-\[
+```math
 =0.015
-\]
+```
 
 在这些假设下，该笔交易具备正期望。
 
 ## 10.2 被动交易模型
 
-\[
+```math
 Edge_{\text{make}}
 =
 Fair-Bid+Rebate-AS-Inventory
-\]
+```
 
 假设：
 
@@ -1184,14 +1182,14 @@ Fair-Bid+Rebate-AS-Inventory
 
 则：
 
-\[
+```math
 Edge_{\text{make}}
 =100.05-100+0.005-0.03-0.01
-\]
+```
 
-\[
+```math
 =0.015
-\]
+```
 
 但作者给出的被动交易公式，实际上更接近成交条件下的预期收益。
 
@@ -1199,27 +1197,27 @@ Edge_{\text{make}}
 
 更完整的决策框架可以写成：
 
-\[
+```math
 a_t^*=
 \arg\max_{a\in A}
 E[U_{t+\tau}\mid X_t,a]
-\]
+```
 
 其中动作集合为：
 
-\[
+```math
 A=
 \{
 Buy,Sell,MakeBid,MakeAsk,
 Cancel,Wait
 \}
-\]
+```
 
 效用函数可以包含：
 
-\[
+```math
 U=PnL-\lambda Risk-Cost
-\]
+```
 
 这样就能够将做市、主动交易、撤单和等待统一到同一套决策框架中。
 
@@ -1301,7 +1299,7 @@ U=PnL-\lambda Risk-Cost
 
 因此需要分别测量：
 
-\[
+```math
 L_{\text{total}}
 =
 L_{\text{feed}}
@@ -1311,7 +1309,7 @@ L_{\text{processing}}
 L_{\text{order}}
 +
 L_{\text{matching}}
-\]
+```
 
 同时记录回报延迟，刻画策略能够观察到自身订单状态的时间。
 
@@ -1448,19 +1446,19 @@ L_{\text{matching}}
 
 经典模型中的保留价格可以表示为：
 
-\[
+```math
 r_t=S_t-q_t\gamma\sigma^2(T-t)
-\]
+```
 
 其中：
 
 | 参数 | 含义 |
 |---|---|
-| \(S_t\) | 当前参考价格 |
-| \(q_t\) | 当前库存 |
-| \(\gamma\) | 风险厌恶系数 |
-| \(\sigma\) | 价格波动率 |
-| \(T-t\) | 剩余风险持有时间 |
+| $S_t$ | 当前参考价格 |
+| $q_t$ | 当前库存 |
+| $\gamma$ | 风险厌恶系数 |
+| $\sigma$ | 价格波动率 |
+| $T-t$ | 剩余风险持有时间 |
 
 当库存偏多时，保留价格下降，报价整体向下移动，增加卖出概率，同时减少继续买入的概率。
 
@@ -1504,27 +1502,27 @@ r_t=S_t-q_t\gamma\sigma^2(T-t)
 
 可以构建一个简化的容量模型：
 
-\[
+```math
 \Pi(Q)=Q(\alpha-C)-Impact(Q)
-\]
+```
 
 如果市场冲击近似为：
 
-\[
+```math
 Impact(Q)=kQ^2
-\]
+```
 
 那么：
 
-\[
+```math
 \Pi(Q)=Q(\alpha-C)-kQ^2
-\]
+```
 
 最优交易规模为：
 
-\[
+```math
 Q^*=\frac{\alpha-C}{2k}
-\]
+```
 
 实际市场冲击函数需要通过成交和深度数据估计。
 
@@ -1623,7 +1621,7 @@ Q^*=\frac{\alpha-C}{2k}
 
 如果让我从这篇文章中提炼出一个最重要的研究公式，我会选择：
 
-\[
+```math
 \boxed{
 E[\Pi]
 =
@@ -1633,13 +1631,13 @@ N_{\text{orders}}
 -
 C_{\text{fixed}}
 }
-\]
+```
 
 在统一交易规模、统计周期和成本口径的前提下，它描述了一个高频交易业务的基本经济结构。
 
 而每笔成交的净优势又受到以下因素影响：
 
-\[
+```math
 \boxed{
 NetEdge
 =
@@ -1650,7 +1648,7 @@ GrossEdge
 -ExecutionCost
 -InventoryCost
 }
-\]
+```
 
 其中每一个变量都应该具备可观测、可统计、可验证的定义，并保证各项成本不重复计算。
 
