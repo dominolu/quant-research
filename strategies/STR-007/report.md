@@ -304,7 +304,7 @@ losing_days(0.515, 11_000, 0.01)
 设收益 X 取 ±1，均值 μ = 2p − 1，方差为 1 − μ²。n 项相加，方差中有 n 个自身项和 n(n − 1) 个有序交叉项。除以 n² 得均值方差 (1 − μ²)[1 + (n − 1)ρ] / n。令它等于独立样本方差 (1 − μ²) / nₑ，得到下式。
 
 ```math
-n_e=\frac{n}{1+(n-1)\rho}
+n_e=\frac{n}{1+(n-1)\text{ρ}}
 ```
 
 |交易间相关 ρ|11,000 笔的有效样本|日亏损概率近似|
@@ -440,7 +440,7 @@ D 的单位为币/毫秒。若 D ≤ 0，线性外推没有有限耗尽时刻，
 可用逻辑函数 π = 1 / [1 + exp(−β₀ − βᵀX)] 作概率基线，在按时间分离的样本上核查校准。设有害组平均价移为 −L，其他组平均为 U。按全概率公式，条件平均价移为 (1 − π)U − πL。将每单位入场优势 d、净返佣 r、额外对冲成本 c 代入，成交后的平均净值为 d + (1 − π)U − πL + r − c。
 
 ```math
-\text{要求每次成交至少留下 }\varepsilon\text{，则}\quad d\geq\pi L-(1-\pi)U+c-r+\varepsilon
+\text{要求每次成交至少留下 }\text{ε}\text{，则}\quad d\geq\text{π} L-(1-\text{π})U+c-r+\text{ε}
 ```
 
 若 π = 0.4、L = 3、U = 0.5、c = 0.2、r = 0.1、ε = 0.1，单位都用最小价位，则最低入场优势为 1.1 个价位。实际应把报价向外取到可交易的价格网格。改变报价会改变 p、π、L 与 U，需要在每个候选价重新估计，按每次机会的预期净值与不报价比较。训练样本只有已成交记录时，模型只能回答相应历史报价下的条件风险。
@@ -477,8 +477,8 @@ D 的单位为币/毫秒。若 D ≤ 0，线性外推没有有限耗尽时刻，
 
 ```math
 \begin{aligned}
-\text{组合价变损益}&\approx\sum_i w_i\alpha_i+\left(\sum_i w_i\beta_i\right)r^B+\sum_i w_i\varepsilon_i\\
-E^B&=\sum_i w_i\beta_i
+\text{组合价变损益}&\approx\sum_i w_i\text{α}_i+\left(\sum_i w_i\text{β}_i\right)r^B+\sum_i w_i\text{ε}_i\\
+E^B&=\sum_i w_i\text{β}_i
 \end{aligned}
 ```
 
@@ -779,7 +779,7 @@ G 的单位为美元，后两项为美分/股。总额给每股相同权重，�
 ```math
 \begin{aligned}
 \Delta V&=\mathrm{E}[W_{\text{撤}}-W_{\text{留}}\mid\text{已收到的信息}]\\
-&\quad-\lambda\,\mathrm{E}[R_{\text{撤}}-R_{\text{留}}\mid\text{已收到的信息}]
+&\quad-\text{λ}\,\mathrm{E}[R_{\text{撤}}-R_{\text{留}}\mid\text{已收到的信息}]
 \end{aligned}
 ```
 
@@ -797,8 +797,8 @@ R 可取持仓平方对时间的积分，λ 换算为美元风险偏好。保留
 
 ```math
 \begin{aligned}
-n_e&=\frac{n}{1+(n-1)\rho}\\
-\Pr(\text{日亏损})&\approx\Phi\left(-\mu\sqrt{\frac{n_e}{1-\mu^2}}\right)
+n_e&=\frac{n}{1+(n-1)\text{ρ}}\\
+\Pr(\text{日亏损})&\approx\Phi\left(-\text{μ}\sqrt{\frac{n_e}{1-\text{μ}^2}}\right)
 \end{aligned}
 ```
 
