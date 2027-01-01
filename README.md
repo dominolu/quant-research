@@ -1,6 +1,6 @@
 # 量化金融工作论文
 
-2026 年 12 月 · STR-001 至 STR-003、MATH-001 为第三版审阅稿，STR-004 至 STR-006 为 V1
+2026 年 12 月 · STR-001 至 STR-003、MATH-001 为第三版审阅稿，STR-004 至 STR-006 为 V1。2027 年 1 月 · STR-007 为 V1.2
 
 | 编号 | 论文 | 正文主题 | 摘要 |
 |---|---|---|---|
@@ -10,6 +10,7 @@
 | STR-004 | [DEX–CEX 跨市场套利的结算风险与执行结构](strategies/STR-004/report.md) | 现货搬运、永续对冲、借币卖出与跨链结算 | [摘要](strategies/STR-004/README.md) |
 | STR-005 | [流动性扫荡后的反转与突破延续：基于 NQ 期货开盘价格路径与 iFVG 的事件研究设计](strategies/STR-005/report.md) | NQ 开盘路径、反转与突破延续、iFVG 事件研究设计 | [摘要](strategies/STR-005/README.md) |
 | STR-006 | [深度解析｜如何从零构建一套高频交易系统（HFT）· 图解版](strategies/STR-006/report.md) | 行情处理、订单生命周期、实盘校准与挂单决策 | [摘要](strategies/STR-006/README.md) |
+| STR-007 | [做市如何成为金融业最大的赚钱机器](strategies/STR-007/report.md) | 逆向选择、订单流毒性、队列与撤单决策 | [摘要](strategies/STR-007/README.md) |
 | MATH-001 | [量化交易的数学基础：从单笔期望到策略优势的统计识别](math/MATH-001/report.md) | 交易期望、统计证据、执行与风险预算 | [摘要](math/MATH-001/README.md) |
 
 ## 阅读范围
