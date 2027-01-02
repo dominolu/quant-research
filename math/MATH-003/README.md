@@ -1,4 +1,4 @@
-# How to learn quant finance so fast it feels f*cking illegal in 2027
+# 2027 年，如何学会量化金融，快到让人怀疑自己在犯法？
 
 **回测夏普比率达到 2，究竟有多少证据？**
 
