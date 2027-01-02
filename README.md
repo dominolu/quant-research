@@ -1,6 +1,6 @@
 # 量化金融工作论文
 
-2026 年 12 月 · STR-001 至 STR-003、MATH-001 为第三版审阅稿，STR-004 至 STR-006 为 V1。2027 年 1 月 · STR-007 为 V1.2，STR-008 为 V2.1，MATH-002 至 MATH-004 为 V1，MACRO-001 为 V1.0
+2026 年 12 月 · STR-001 至 STR-003、MATH-001 为第三版审阅稿，STR-004 至 STR-006 为 V1。2027 年 1 月 · STR-007 为 V1.2，STR-008 为 V2.1，STR-009 为 V1，MATH-002 至 MATH-004 为 V1，MACRO-001 为 V1.0
 
 | 编号 | 论文 | 正文主题 | 摘要 |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | STR-006 | [深度解析｜如何从零构建一套高频交易系统（HFT）· 图解版](strategies/STR-006/report.md) | 行情处理、订单生命周期、实盘校准与挂单决策 | [摘要](strategies/STR-006/README.md) |
 | STR-007 | [做市如何成为金融业最大的赚钱机器](strategies/STR-007/report.md) | 逆向选择、订单流毒性、队列与撤单决策 | [摘要](strategies/STR-007/README.md) |
 | STR-008 | [高频交易系统的确定性回放与跨交易所做市：库存控制、对冲成本及延迟价值](strategies/STR-008/report.md) | 确定性回放、库存偏移、跨所对冲与延迟价值 | [摘要](strategies/STR-008/README.md) |
+| STR-009 | [如何用 AI 搭建一个人的对冲基金（完整系统）](strategies/STR-009/report.md) | 策略搜索、选择偏差、留出集与模拟交易风控 | [摘要](strategies/STR-009/README.md) |
 | MATH-001 | [量化交易的数学基础：从单笔期望到策略优势的统计识别](math/MATH-001/report.md) | 交易期望、统计证据、执行与风险预算 | [摘要](math/MATH-001/README.md) |
 | MATH-002 | [从正期望到长期生存：基于凯利公式、蒙特卡洛模拟与回撤约束的动态仓位管理研究](math/MATH-002/report.md) | 凯利公式、分档误判、亏损聚集与回撤约束 | [摘要](math/MATH-002/README.md) |
 | MATH-003 | [2027 年，如何学会量化金融，快到让人怀疑自己在犯法？](math/MATH-003/report.md) | 回测夏普比率达到 2，究竟有多少证据？ | [摘要](math/MATH-003/README.md) |

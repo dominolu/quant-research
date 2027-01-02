@@ -1,0 +1,2 @@
+# Python >= 3.12 (math.sumprod), tested with CPython 3.12.3.
+# Standard library only, including sqlite3. No pip packages required.
