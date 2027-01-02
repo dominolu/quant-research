@@ -1,6 +1,6 @@
-# 回测夏普比率达到 2，究竟有多少证据？
+# How to learn quant finance so fast it feels f*cking illegal in 2027
 
-**——多重试验、策略相关性与样本外验证**
+**回测夏普比率达到 2，究竟有多少证据？**
 
 MATH-003 · 2027 年 1 月 · 工作论文 V1
 

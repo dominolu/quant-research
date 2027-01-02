@@ -14,7 +14,7 @@
 | STR-008 | [高频交易系统的确定性回放与跨交易所做市：库存控制、对冲成本及延迟价值](strategies/STR-008/report.md) | 确定性回放、库存偏移、跨所对冲与延迟价值 | [摘要](strategies/STR-008/README.md) |
 | MATH-001 | [量化交易的数学基础：从单笔期望到策略优势的统计识别](math/MATH-001/report.md) | 交易期望、统计证据、执行与风险预算 | [摘要](math/MATH-001/README.md) |
 | MATH-002 | [从正期望到长期生存：基于凯利公式、蒙特卡洛模拟与回撤约束的动态仓位管理研究](math/MATH-002/report.md) | 凯利公式、分档误判、亏损聚集与回撤约束 | [摘要](math/MATH-002/README.md) |
-| MATH-003 | [回测夏普比率达到 2，究竟有多少证据？](math/MATH-003/report.md) | 多重试验、策略相关性与样本外验证 | [摘要](math/MATH-003/README.md) |
+| MATH-003 | [How to learn quant finance so fast it feels f*cking illegal in 2027](math/MATH-003/report.md) | 回测夏普比率达到 2，究竟有多少证据？ | [摘要](math/MATH-003/README.md) |
 | MATH-004 | [连续亏损何时构成策略失效的证据？](math/MATH-004/report.md) | 游程概率、序贯变点检测与样本外风险 | [摘要](math/MATH-004/README.md) |
 | MACRO-001 | [标普 500 到 8,300 点，需要多少盈利？](macro/MACRO-001/report.md) | 美国利率、指数盈利与 AI 资本开支 | [摘要](macro/MACRO-001/README.md) |
 
